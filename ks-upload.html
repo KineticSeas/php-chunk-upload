@@ -41,7 +41,7 @@
                   formData.append('fileSize', file.size);
                   formData.append('chunkOffset', offset);
 
-                  fetch('ks-upload.php', {
+                  fetch('upload.php', {
                       method: 'POST',
                       body: formData
                   })
