@@ -23,6 +23,8 @@
    $chunkOffset = $_POST['chunkOffset'];
    $chunk = $_FILES['fileChunk']['tmp_name'];
 
+   $filePath = $targetDir . "/" . $full_path;
+
    if (!file_exists($targetDir . "/" . $path)) mkdir($targetDir . "/" . $path, 0777, true);
 
    if ($chunkOffset == 0 && file_exists($filePath)) {
@@ -34,8 +36,6 @@
             exit;
         }
    }
-
-   $filePath = $targetDir . "/" . $full_path;
    if ($chunkOffset == 0) {
        $fp = fopen($filePath, 'w');
    } else {
